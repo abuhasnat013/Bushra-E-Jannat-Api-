@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b13">
+<title>Bushra Api — Graduation Celebration</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#fff;overflow-x:hidden;background:#071018 url("background.jpg") center center/cover fixed no-repeat}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,7,17,.66),rgba(3,12,17,.48) 48%,rgba(2,12,13,.72))}
+.bg-glow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.glow{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(60px);opacity:.13;animation:floatGlow 9s ease-in-out infinite alternate}
+.glow.one{background:#13e7a0;top:5%;left:-100px}
+.glow.two{background:#258bce;bottom:5%;right:-100px;animation-delay:2s}
+@keyframes floatGlow{to{transform:translate3d(0,30px,0) scale(1.1)}}
+.glass{background:linear-gradient(135deg,rgba(8,24,27,.72),rgba(5,14,23,.6));border:1px solid rgba(174,255,225,.24);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 16px 40px rgba(0,0,0,.3)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+#intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:linear-gradient(rgba(2,7,14,.78),rgba(2,7,14,.86)),url("background.jpg") center/cover;transition:opacity 1s ease,visibility 1s ease}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-content{max-width:700px}
+.date{font-size:13px;letter-spacing:6px;color:#a7f6d2;margin-bottom:25px}
+.intro-content h1{font-size:clamp(42px,10vw,82px);font-weight:400;line-height:1.05;margin-bottom:18px}
+.intro-content h1 span{color:#5df0b4;text-shadow:0 0 25px rgba(45,255,177,.5)}
+.intro-text{color:#d0e4df;font-size:16px;margin-bottom:35px;line-height:1.8}
+.open-btn{border:1px solid rgba(160,255,220,.5);background:linear-gradient(135deg,#16b981,#126b68);color:#fff;padding:15px 30px;border-radius:50px;font-size:15px;cursor:pointer;box-shadow:0 10px 35px rgba(25,220,160,.2);transition:.3s}
+.open-btn:hover{transform:translateY(-3px) scale(1.03)}
+#main{position:relative;z-index:1;opacity:0;transform:translateY(20px);transition:opacity 1.2s ease,transform 1.2s ease}
+#main.show{opacity:1;transform:none}
+section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 20px;position:relative}
+.container{width:100%;max-width:1050px;margin:auto;text-align:center;perspective:1100px}
+.hero-date{letter-spacing:5px;font-size:13px;color:#a7f6d2;margin-bottom:18px}
+.hero h2{font-size:clamp(39px,9vw,88px);line-height:1.08;font-weight:400}
+.hero h2 span{display:block;color:#54eeb0;text-shadow:0 0 35px rgba(45,255,177,.4)}
+.subtitle{display:inline-block;margin-top:25px;padding:12px 26px;border-radius:40px;color:#e1f2ec;font-size:16px;letter-spacing:1px}
+.scroll{margin-top:55px;font-size:12px;letter-spacing:4px;color:#b5d2c9;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(8px)}}
+.section-label{color:#83edc2;letter-spacing:4px;text-transform:uppercase;font-size:11px;margin-bottom:15px}
+.section-title{font-size:clamp(34px,7vw,58px);font-weight:400;margin-bottom:25px}
+.message-card{max-width:760px;margin:auto;padding:35px 25px;border-radius:25px}
+.message-card p{color:#f1f5f2;line-height:2;font-size:16px;margin-bottom:16px}
+.message-card p:last-child{margin-bottom:0}
+.dua{color:#aaf4d4!important}
+.gift-section{overflow:hidden}
+.gift-box{width:160px;height:130px;margin:35px auto;position:relative;cursor:pointer;transition:.5s;filter:drop-shadow(0 12px 22px rgba(28,230,160,.16))}
+.gift-base{position:absolute;bottom:0;width:160px;height:100px;border-radius:8px;background:linear-gradient(135deg,#168b68,#104c46)}
+.gift-lid{position:absolute;top:10px;left:-8px;width:176px;height:35px;border-radius:7px;background:linear-gradient(135deg,#35c995,#126b68);transition:.7s;z-index:3}
+.ribbon-v{position:absolute;width:20px;height:100%;left:70px;background:#d2ffe9;opacity:.8}
+.ribbon-h{position:absolute;width:100%;height:16px;top:38px;background:#d2ffe9;opacity:.8}
+.gift-box.open .gift-lid{transform:translateY(-70px) rotate(-8deg)}
+.gift-hint{color:#c5d8d1;font-size:14px}
+.birthday-reveal{overflow:hidden;max-height:0;opacity:0;transform:translateY(45px);transition:max-height 1.2s ease,opacity 1s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.birthday-reveal.show{max-height:180px;opacity:1;transform:none}
+.birthday-reveal h4{font-size:clamp(34px,9vw,70px);line-height:1.1;font-weight:400;color:#67edb7;margin-top:20px;text-shadow:0 0 22px rgba(80,255,180,.3)}
+.small-date{margin-top:18px;font-size:12px;letter-spacing:5px;color:#c7ffe3}
+.gift-balloon{position:fixed;bottom:90px;width:34px;height:44px;border-radius:50%;z-index:80;pointer-events:none;opacity:0;animation:giftBalloonRise 3.8s ease-out forwards}
+.gift-balloon:after{content:"";position:absolute;width:1px;height:65px;background:rgba(255,255,255,.35);left:50%;top:42px}
+@keyframes giftBalloonRise{0%{transform:translateY(0) scale(.5);opacity:0}10%{opacity:1}45%{transform:translate(var(--drift),-45vh) rotate(8deg)}100%{transform:translate(calc(var(--drift)*1.4),-115vh) rotate(-8deg);opacity:0}}
+.gift-sparkle{position:fixed;top:-15px;width:5px;height:5px;border-radius:50%;background:#d6ffec;box-shadow:0 0 6px #fff;z-index:85;pointer-events:none;animation:giftSparkleFall linear forwards}
+@keyframes giftSparkleFall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.photo-stage{display:none;margin-top:45px}
+.photo-stage.show{display:block}
+.photo-stage.show .photo-rise{animation:photoRise 2.6s cubic-bezier(.22,.8,.25,1) both}
+@keyframes photoRise{0%{transform:translateY(85vh) scale(.35) rotate(-7deg);opacity:0}12%{opacity:1}70%{transform:translateY(-26px) scale(1.04) rotate(3deg)}100%{transform:none;opacity:1}}
+.photo-3d{perspective:1100px;padding:30px 0 28px;touch-action:pan-y}
+.photo-card{--ry:0deg;--rx:0deg;--sh:50%;position:relative;width:min(290px,76vw);aspect-ratio:3/4;margin:auto;transform-style:preserve-3d;transform:rotateY(var(--ry)) rotateX(var(--rx));will-change:transform}
+.plate{position:absolute;inset:-12px;border-radius:34px;background:radial-gradient(circle,rgba(60,255,180,.4),transparent 70%);filter:blur(20px);transform:translateZ(-50px)}
+.frame{position:absolute;inset:0;border-radius:22px;padding:8px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 30px rgba(60,255,180,.2)}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block}
+.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent calc(var(--sh) - 22%),rgba(255,255,255,.28) var(--sh),transparent calc(var(--sh) + 22%))}
+.ph{display:none;position:absolute;inset:8px;border-radius:15px;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.7;color:#d1ffe8;background:#12392f}
+.frame.noimg img{display:none}
+.frame.noimg .ph{display:flex}
+.tag{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%) translateZ(60px);padding:8px 24px;border-radius:30px;font-family:cursive;font-size:21px;white-space:nowrap;color:#eafff5}
+.vlabel{margin-top:34px;margin-bottom:12px;color:#b8ffdc;font-size:14px;letter-spacing:1px}
+.voice{display:flex;align-items:center;gap:14px;max-width:340px;margin:auto;padding:12px 18px 12px 12px;border-radius:50px}
+#playBtn{flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:16px;background:linear-gradient(135deg,#16b981,#126b68)}
+.vmid{flex:1;cursor:pointer}
+.wave{display:flex;align-items:center;gap:3px;height:28px}
+.wave span{width:3px;height:var(--h);border-radius:3px;background:#9fffd0;opacity:.75}
+.playing .wave span{animation:wv .7s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes wv{to{transform:scaleY(.3)}}
+.vbar{height:3px;margin-top:6px;border-radius:3px;background:rgba(255,255,255,.18)}
+.vbar i{display:block;height:100%;width:0;border-radius:3px;background:#70f4ba}
+#vtime{flex:none;font-size:12px;color:#d8e9e2;min-width:34px;text-align:right}
+#leaves{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.final{min-height:85vh}
+.final h2{font-size:clamp(42px,9vw,82px);font-weight:400}
+.final h2 span{color:#65edb7}
+.final-date{margin-top:25px;letter-spacing:6px;color:#b8ffdc}
+.final-dua{max-width:700px;margin:30px auto;padding:26px 24px;border-radius:24px;line-height:1.9;color:#e1eee8}
+.particle{position:fixed;top:-20px;width:6px;height:6px;border-radius:50%;background:#a6ffda;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* Mobile-first floral atmosphere, glass rain and soft neon */
+.bg-photo{position:fixed;inset:-2%;z-index:0;pointer-events:none;background-image:url("background.jpg");background-repeat:no-repeat;background-position:center center;background-size:contain;transform:scale(1.02);will-change:transform;filter:saturate(1.04);animation:flowerBreath 13s ease-in-out infinite alternate}
+@keyframes flowerBreath{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.07) translate3d(0,-7px,0)}}
+body{background:#071018}
+#intro{background:linear-gradient(rgba(2,7,14,.52),rgba(2,7,14,.72)),url("background.jpg") center/contain no-repeat,#071018}
+.rain-layer{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.rain-drop{position:absolute;top:-12vh;width:2px;height:var(--len,34px);border-radius:50%;background:linear-gradient(180deg,transparent,rgba(218,250,255,.62),rgba(255,255,255,.12));filter:drop-shadow(0 0 4px rgba(184,235,255,.45));opacity:var(--op,.42);animation:glassRain var(--dur,5s) linear var(--delay,0s) infinite}
+@keyframes glassRain{to{transform:translate3d(var(--drift,12px),115vh,0);opacity:.05}}
+.petal{position:absolute;top:-8vh;width:var(--size,10px);height:var(--size,14px);border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#fff,#e8eee9 65%,#cbd9d1);box-shadow:0 0 9px rgba(255,255,255,.32);opacity:.82;animation:petalFall var(--duration,12s) linear var(--delay,0s) infinite}
+@keyframes petalFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg)}50%{transform:translate3d(var(--sway,28px),48vh,0) rotate(220deg)}100%{transform:translate3d(calc(var(--sway,28px)*-.55),112vh,0) rotate(520deg);opacity:.08}}
+.intro-content,.container{position:relative}
+.intro-content h1,.hero h2,.birthday-reveal h4{ text-shadow:0 0 12px rgba(104,255,202,.25),0 0 34px rgba(34,224,170,.38)}
+.open-btn,.gift-box,.photo-card{filter:drop-shadow(0 0 14px rgba(65,255,190,.22))}
+.gift-box:focus-visible,.open-btn:focus-visible,#playBtn:focus-visible{outline:2px solid #d6ffe9;outline-offset:5px}
+.gift-hint{margin-top:6px}
+.photo-card{transition:filter .4s ease}
+.photo-card .frame{box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 18px rgba(60,255,180,.35),0 0 42px rgba(60,255,180,.18)}
+.photo-card .plate{background:radial-gradient(circle,rgba(60,255,180,.52),rgba(30,140,130,.14) 42%,transparent 72%);filter:blur(24px)}
+.note-section{min-height:100vh}
+.note-kicker{display:inline-block;margin-bottom:26px;padding:12px 22px;border-radius:40px;color:#e9fff4;font-size:clamp(15px,4vw,19px);letter-spacing:.5px}
+.typed-note{max-width:760px;margin:0 auto;padding:30px 24px;border-radius:24px;text-align:left;color:#f4f8f4;font-size:clamp(16px,4.1vw,19px);line-height:2.05;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 0 10px rgba(208,255,232,.12);min-height:180px}
+.typed-note:after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.15em;background:#baffdf;box-shadow:0 0 9px #75ffc6;animation:caretBlink 1s steps(2,start) infinite}
+.typed-note.done:after{display:none}
+@keyframes caretBlink{to{opacity:0}}
+@media(max-width:700px){
+ body{background-attachment:scroll}
+ .bg-photo{background-size:contain;background-position:center center;inset:0}
+ #intro{background-size:contain}
+ section{padding:72px 16px}
+ .typed-note{padding:24px 19px}
+}
+@media(prefers-reduced-motion:reduce){
+ .bg-photo,.rain-drop,.petal,.typed-note:after{animation:none!important}
+}
+
+@media(max-width:700px){section{padding:70px 16px}.message-card{padding:28px 20px}body{background-attachment:scroll}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bg-photo" aria-hidden="true"></div>
+<div class="rain-layer" id="rainLayer" aria-hidden="true"></div>
+<div class="bg-glow"><div class="glow one"></div><div class="glow two"></div></div>
+<canvas id="leaves"></canvas>
+
+<div id="intro">
+  <div class="intro-content">
+    <div class="date">A SPECIAL DAY • 22 NOVEMBER 2025</div>
+    <p class="intro-text" style="margin-bottom:18px;color:#a7f6d2;font-size:18px">আসসালামু আলাইকুম, বুসরা আপি।</p>
+    <h1>Hi <span>Bushra Api</span></h1>
+    <p class="intro-text">Something truly special<br>has been prepared for you. 🤍</p>
+    <button class="open-btn" id="openBtn">Click Here ✨</button>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-date">22 NOVEMBER 2025</div>
+      <h2>CONGRATULATIONS<br><span>BUSHRA API</span></h2>
+      <p class="subtitle glass rv">For Your Graduation 🎓</p>
+      <div class="scroll">SCROLL DOWN ↓</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-label">A proud milestone</div>
+      <h3 class="section-title">A New Chapter Begins 🤍</h3>
+      <div class="message-card glass rv">
+        <p>আজকের এই অর্জন তোমার জীবনের এক গর্বের অধ্যায়।</p>
+        <p>তোমার পরিশ্রম, ধৈর্য ও অধ্যবসায়ের সুন্দর স্বীকৃতি এই সাফল্য।</p>
+        <p>আগামীর প্রতিটি পথ আরও সুন্দর হোক, আর তোমার স্বপ্নগুলো একে একে বাস্তবে রূপ নিক।</p>
+        <p class="dua">বুসরা আপি, তোমার জন্য রইল অনেক অনেক ভালোবাসা, শ্রদ্ধা ও আন্তরিক শুভকামনা। 🤍</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gift-section">
+    <div class="container">
+      <div class="section-label">One more thing</div>
+      <h3 class="section-title">Another Surprise... 🎁</h3>
+      <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="Open your surprise gift">
+        <div class="gift-lid"></div>
+        <div class="gift-base"><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+      </div>
+      <p class="gift-hint" id="giftHint">🎁 OPEN THE BOX</p>
+      <div class="birthday-reveal" id="birthdayReveal">
+        <h4>LOTS OF LOVE<br>BUSHRA API 🤍</h4>
+        <div class="small-date">22 • 11 • 2025</div>
+      </div>
+
+      <div class="photo-stage" id="photoStage">
+        <div class="photo-rise">
+          <div class="photo-3d">
+            <div class="photo-card" id="photoCard">
+              <div class="plate"></div>
+              <div class="frame">
+                <img src="photo.jpg" alt="Bushra Api" onerror="this.parentNode.classList.add('noimg')">
+                <div class="ph">Add Bushra Api's photo<br>as photo.jpg</div>
+                <div class="shine"></div>
+              </div>
+              <div class="tag glass">Bushra • Love 🤍</div>
+            </div>
+          </div>
+          <div class="vlabel">A little voice message from your cousin 🎙️</div>
+          <div class="voice glass" id="voice">
+            <button id="playBtn" aria-label="Play voice message">▶</button>
+            <div class="vmid" id="vmid">
+              <div class="wave" id="wave"></div>
+              <div class="vbar"><i id="vfill"></i></div>
+            </div>
+            <span id="vtime">0:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="container">
+      <div class="section-label">With love and best wishes</div>
+      <h2>Congratulations,<br><span>Bushra Api 🤍</span></h2>
+      <p class="final-dua glass rv">May Allah bless your next chapter with endless opportunities, peace, happiness and success. May your knowledge become a source of goodness, your efforts lead to beautiful achievements, and every dream that is best for you find its way to reality. Always keep shining, Bushra Api. 🤍</p>
+      <div class="final-date">22 • 11 • 2025</div>
+      <p style="margin-top:35px;color:#c0d4cc;font-size:13px">With respect and best wishes — Abu Hasnat ✨</p>
+    </div>
+  </section>
+
+  <section class="note-section" id="noteSection">
+    <div class="container">
+      <div class="note-kicker glass">A Heartfelt Note from Abu Hasnat</div>
+      <div class="typed-note glass" id="typedNote" aria-label="A heartfelt graduation message"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id),intro=$("intro"),main=$("main");
+let started=false;
+const rainLayer=$("rainLayer");
+for(let i=0;i<34;i++){
+  const d=document.createElement("i");d.className="rain-drop";
+  d.style.left=Math.random()*100+"%";
+  d.style.setProperty("--len",18+Math.random()*42+"px");
+  d.style.setProperty("--dur",4.5+Math.random()*5+"s");
+  d.style.setProperty("--delay",-Math.random()*9+"s");
+  d.style.setProperty("--drift",(Math.random()*34-17)+"px");
+  d.style.setProperty("--op",(.18+Math.random()*.42).toFixed(2));
+  rainLayer.appendChild(d);
+}
+for(let i=0;i<18;i++){
+  const p=document.createElement("i");p.className="petal";
+  p.style.left=Math.random()*100+"%";
+  p.style.setProperty("--size",7+Math.random()*10+"px");
+  p.style.setProperty("--duration",10+Math.random()*12+"s");
+  p.style.setProperty("--delay",-Math.random()*20+"s");
+  p.style.setProperty("--sway",(18+Math.random()*45)+"px");
+  rainLayer.appendChild(p);
+}
+const bgPhoto=document.querySelector(".bg-photo");
+let bgTick=false;
+addEventListener("scroll",()=>{
+  if(bgTick)return;bgTick=true;
+  requestAnimationFrame(()=>{
+    const y=Math.min(scrollY*.018,32);
+    bgPhoto.style.transform=`scale(1.04) translate3d(0,${-y}px,0)`;
+    bgTick=false;
+  });
+},{passive:true});
+
+const bgMusic=new Audio("background-music.mp3");
+bgMusic.loop=true;bgMusic.volume=.30;bgMusic.preload="auto";
+
+$("openBtn").addEventListener("click",()=>{
+  intro.classList.add("hide");started=true;
+  bgMusic.play().catch(()=>{});
+  main.classList.add("show");createConfetti(40);
+  for(let i=0;i<14;i++)setTimeout(spawnLeaf,i*140);
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}
+}),{threshold:.2});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+function createConfetti(n=30){
+  for(let i=0;i<n;i++){
+    const p=document.createElement("div");p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=2.5+Math.random()*3+"s";
+    p.style.animationDelay=Math.random()*1.5+"s";
+    const s=4+Math.random()*7;p.style.width=p.style.height=s+"px";
+    document.body.appendChild(p);setTimeout(()=>p.remove(),6500);
+  }
+}
+function createGiftBalloons(n=6){
+  const colors=[["#64eab4","#176b55"],["#9fffd0","#16785e"],["#54c7d8","#15556b"],["#c4ffe0","#2c886b"]];
+  for(let i=0;i<n;i++){
+    const b=document.createElement("div");b.className="gift-balloon";
+    const w=26+Math.random()*24;b.style.width=w+"px";b.style.height=w*1.3+"px";
+    b.style.left=42+Math.random()*16+"vw";
+    b.style.setProperty("--drift",Math.random()*180-90+"px");
+    b.style.animationDelay=Math.random()*.45+"s";
+    const c=colors[Math.floor(Math.random()*colors.length)];
+    b.style.background=`linear-gradient(135deg,${c[0]},${c[1]})`;
+    document.body.appendChild(b);setTimeout(()=>b.remove(),4500);
+  }
+}
+function createGiftGlitter(n=40){
+  for(let i=0;i<n;i++){
+    const s=document.createElement("div");s.className="gift-sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=2.2+Math.random()*2.8+"s";
+    s.style.animationDelay=Math.random()*1.5+"s";
+    const z=3+Math.random()*5;s.style.width=s.style.height=z+"px";
+    document.body.appendChild(s);setTimeout(()=>s.remove(),6000);
+  }
+}
+
+const giftBox=$("giftBox"),giftHint=$("giftHint"),reveal=$("birthdayReveal"),stage=$("photoStage"),card=$("photoCard");
+let opened=false,photoOn=false,tx=0,ty=0;
+function openGift(){
+  if(opened)return;opened=true;giftBox.classList.add("open");
+  giftHint.textContent="A little surprise, just for you. 🤍";
+  reveal.classList.add("show");createConfetti(35);createGiftBalloons(8);createGiftGlitter(45);
+  setTimeout(()=>{
+    stage.classList.add("show");photoOn=true;kickPhoto();
+    setTimeout(()=>stage.scrollIntoView({behavior:"smooth",block:"center"}),500);
+  },900);
+}
+giftBox.addEventListener("click",openGift);
+giftBox.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openGift()}});
+
+let stageVis=false,plRun=false;
+function photoLoop(){
+  if(!photoOn||!stageVis){plRun=false;return}
+  const r=stage.getBoundingClientRect(),vh=innerHeight;
+  const p=Math.max(-1,Math.min(1,((r.top+r.height/2)-vh/2)/(vh*.6)));
+  const t=performance.now()/1000;
+  const ry=p*-65+tx+Math.sin(t*.8)*6,rx=p*12+ty+Math.cos(t*.6)*3;
+  card.style.setProperty("--ry",ry.toFixed(1)+"deg");
+  card.style.setProperty("--rx",rx.toFixed(1)+"deg");
+  card.style.setProperty("--sh",(50+ry*1.3).toFixed(0)+"%");
+  requestAnimationFrame(photoLoop);
+}
+function kickPhoto(){if(!plRun&&photoOn&&stageVis){plRun=true;requestAnimationFrame(photoLoop)}}
+new IntersectionObserver(es=>{stageVis=es[0].isIntersecting;kickPhoto()}).observe(stage);
+const p3d=stage.querySelector(".photo-3d");
+p3d.addEventListener("pointermove",e=>{
+  const b=p3d.getBoundingClientRect();
+  tx=((e.clientX-b.left)/b.width-.5)*40;
+  ty=-((e.clientY-b.top)/b.height-.5)*24;
+});
+p3d.addEventListener("pointerleave",()=>{tx=0;ty=0});
+
+const wave=$("wave"),voice=$("voice"),playBtn=$("playBtn"),vfill=$("vfill"),vtime=$("vtime");
+for(let i=0;i<20;i++){
+  const s=document.createElement("span");
+  s.style.setProperty("--h",8+Math.random()*20+"px");
+  s.style.setProperty("--d",Math.random()*.7+"s");wave.appendChild(s);
+}
+const au=new Audio("voice-message.mp3");au.preload="metadata";
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+let bgMusicWasPlaying=false;
+function resumeBackgroundMusic(){
+  if(bgMusicWasPlaying){bgMusicWasPlaying=false;bgMusic.play().catch(()=>{});}
+}
+playBtn.addEventListener("click",()=>{
+  if(au.paused)au.play().catch(()=>{vtime.textContent="Audio missing"});
+  else au.pause();
+});
+au.addEventListener("play",()=>{
+  bgMusicWasPlaying=!bgMusic.paused;if(bgMusicWasPlaying)bgMusic.pause();
+  playBtn.textContent="❚❚";voice.classList.add("playing");
+});
+["pause","ended"].forEach(ev=>au.addEventListener(ev,()=>{
+  playBtn.textContent="▶";voice.classList.remove("playing");resumeBackgroundMusic();
+}));
+au.addEventListener("loadedmetadata",()=>{vtime.textContent=fmt(au.duration)});
+au.addEventListener("timeupdate",()=>{
+  if(au.duration)vfill.style.width=au.currentTime/au.duration*100+"%";
+  vtime.textContent=fmt(au.currentTime);
+});
+au.addEventListener("error",()=>{vtime.textContent="No file";resumeBackgroundMusic()});
+$("vmid").addEventListener("click",e=>{
+  if(!au.duration)return;
+  const b=e.currentTarget.getBoundingClientRect();
+  au.currentTime=(e.clientX-b.left)/b.width*au.duration;
+});
+
+/* Floating leaf animation */
+const lcv=$("leaves"),lctx=lcv.getContext("2d");
+const LCOL=[["#ffffff","#dfe9e2"],["#fffdf5","#d8e5dc"],["#f7fbff","#d4e2e8"],["#fff7ee","#e7ddd2"]];
+const sprites=LCOL.map(([a,b])=>{
+  const c=document.createElement("canvas");c.width=c.height=48;
+  const x=c.getContext("2d"),g=x.createLinearGradient(10,4,38,44);
+  g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.beginPath();
+  x.moveTo(24,3);x.bezierCurveTo(43,12,43,36,24,45);
+  x.bezierCurveTo(5,36,5,12,24,3);x.fill();
+  x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=1.5;
+  x.beginPath();x.moveTo(24,7);x.lineTo(24,43);x.stroke();return c;
+});
+let W=innerWidth,H=innerHeight,dpr=1;
+function resizeLeaves(){
+  dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;
+  lcv.width=W*dpr;lcv.height=H*dpr;lcv.style.width=W+"px";lcv.style.height=H+"px";
+}
+resizeLeaves();addEventListener("resize",resizeLeaves);
+let leaves=[],lRun=false,lastT=0;
+function spawnLeaf(){
+  if(!started||leaves.length>=36)return;
+  leaves.push({x:Math.random()*W,y:-15-Math.random()*H*.25,vy:35+Math.random()*55,
+    sw:Math.random()*6.28,sa:14+Math.random()*22,sf:.8+Math.random()*1.2,
+    r:Math.random()*6.28,vr:(Math.random()-.5)*2.4,s:.7+Math.random()*.7,i:Math.random()*sprites.length|0});
+  if(!lRun){lRun=true;lastT=performance.now();requestAnimationFrame(leafLoop)}
+}
+function leafLoop(t){
+  const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,lcv.width,lcv.height);
+  for(let i=leaves.length-1;i>=0;i--){
+    const l=leaves[i];l.y+=l.vy*dt;l.sw+=l.sf*dt;l.r+=l.vr*dt;
+    l.x+=Math.cos(l.sw)*l.sa*l.sf*dt;
+    if(l.y>H+24){leaves.splice(i,1);continue}
+    const fade=l.y>H*.85?Math.max(0,(H+24-l.y)/(H+24-H*.85)):1;
+    const sz=22*l.s,cs=Math.cos(l.r)*dpr,sn=Math.sin(l.r)*dpr;
+    lctx.setTransform(cs,sn,-sn,cs,l.x*dpr,l.y*dpr);
+    lctx.globalAlpha=fade*.95;lctx.drawImage(sprites[l.i],-sz/2,-sz/2,sz,sz);
+  }
+  if(leaves.length)requestAnimationFrame(leafLoop);
+  else{lRun=false;lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,lcv.width,lcv.height)}
+}
+let lastY=scrollY,acc=0,ticking=false;
+function onScroll(){
+  ticking=false;const sy=scrollY,d=Math.abs(sy-lastY);lastY=sy;
+  if(started&&d>0){acc+=Math.min(d,120)*.035;while(acc>=1){acc--;spawnLeaf()}}
+}
+addEventListener("scroll",()=>{
+  if(!ticking){ticking=true;requestAnimationFrame(onScroll)}
+},{passive:true});
+const noteText = "প্রিয় বুসরা আপি, তোমার এই অর্জন সত্যিই আমাদের জন্য গর্বের ও আনন্দের। ❤️\\nHSTU থেকে গ্র্যাজুয়েশন সম্পন্ন করার এই সুন্দর অধ্যায় তোমার পরিশ্রম ও অধ্যবসায়ের প্রতিফলন।\\nজীবনের আগামী প্রতিটি অধ্যায়ে তোমার জ্ঞান, মেধা ও স্বপ্ন আরও উজ্জ্বল হয়ে উঠুক।\\nসামনের উচ্চশিক্ষা ও কর্মজীবনের প্রতিটি পথ সাফল্য, সম্মান ও সুন্দর সম্ভাবনায় ভরে উঠুক।\\nতোমার স্বপ্নগুলো একে একে বাস্তবে রূপ নিক—ছোট ভাইয়ের পক্ষ থেকে অনেক অনেক শুভকামনা ও ভালোবাসা। ❤️";
+const typedEl=$("typedNote"),noteSection=$("noteSection");
+let noteProgress=0,noteDone=false,lastNoteY=scrollY;
+function updateTypedNote(){
+  if(noteDone)return;
+  const rect=noteSection.getBoundingClientRect();
+  const travel=Math.max(240,Math.min(innerHeight*.95,760));
+  const progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/(rect.height+travel)));
+  noteProgress=Math.max(noteProgress,progress);
+  const count=Math.floor(noteText.length*noteProgress);
+  typedEl.textContent=noteText.slice(0,count);
+  if(count>=noteText.length){noteDone=true;typedEl.classList.add("done");}
+}
+addEventListener("scroll",updateTypedNote,{passive:true});
+addEventListener("resize",updateTypedNote);
+updateTypedNote();
+
+setInterval(()=>{if(intro.classList.contains("hide")&&!document.hidden)createConfetti(5)},10000);
+</script>
+</body>
+</html>
