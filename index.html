@@ -131,6 +131,32 @@ body{background:#071018}
 
 @media(max-width:700px){section{padding:70px 16px}.message-card{padding:28px 20px}body{background-attachment:scroll}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Bold, clearer text over blurred glass */
+.glass{background:linear-gradient(135deg,rgba(3,12,16,.82),rgba(3,9,16,.74))!important;-webkit-backdrop-filter:blur(16px) saturate(130%)!important;backdrop-filter:blur(16px) saturate(130%)!important}
+.message-card p,.final-dua,.typed-note,.subtitle,.intro-text,.gift-hint,.vlabel,.note-kicker,.tag{color:#fff!important;font-weight:700!important;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.55)}
+.dua{color:#c2ffe3!important}
+.section-label,.hero-date,.date,.small-date,.final-date,.scroll{font-weight:700;color:#d4ffec;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.typed-note{font-size:clamp(17px,4.3vw,20px);line-height:2.1}
+.tag{font-family:Georgia,serif;font-style:italic}
+
+/* One-line dates, intro greeting, rising congratulations */
+.date,.hero-date,.small-date,.final-date{white-space:nowrap;font-size:clamp(9px,3vw,13px)!important;letter-spacing:clamp(1px,1vw,6px)!important}
+.small-date{letter-spacing:clamp(2px,1.4vw,5px)!important}
+.final-date{font-size:clamp(11px,3.4vw,16px)!important}
+.intro-text.salam{font-size:clamp(22px,5.6vw,32px)!important;margin-bottom:8px;color:#a7f6d2!important;line-height:1.4}
+.intro-content h1{font-size:clamp(50px,13vw,96px)}
+#riseHost{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.rise-text{position:absolute;left:0;right:0;top:100%;text-align:center;font-weight:700;font-size:clamp(30px,9vw,64px);line-height:1.15;color:#fff;text-shadow:0 0 14px rgba(104,255,202,.55),0 2px 6px rgba(0,0,0,.8);animation:riseUp 6s ease-in forwards;padding:0 12px}
+.rise-text span{display:block;color:#67edb7;font-size:1.25em}
+@keyframes riseUp{0%{transform:translateY(0);opacity:0}12%{opacity:1}75%{opacity:1}100%{transform:translateY(-135vh);opacity:0}}
+
+/* Keep CONGRATULATIONS fully inside the phone screen */
+.hero h2{font-size:clamp(22px,6.6vw,88px)!important;max-width:100%}
+.hero h2 span{font-size:1.18em}
+.final h2{font-size:clamp(24px,7vw,82px)!important;max-width:100%}
+.rise-text{font-size:clamp(22px,6.6vw,64px)!important;max-width:100%}
+.container{padding-left:4px;padding-right:4px}
 </style>
 </head>
 <body>
@@ -138,12 +164,13 @@ body{background:#071018}
 <div class="rain-layer" id="rainLayer" aria-hidden="true"></div>
 <div class="bg-glow"><div class="glow one"></div><div class="glow two"></div></div>
 <canvas id="leaves"></canvas>
+<div id="riseHost" aria-hidden="true"></div>
 
 <div id="intro">
   <div class="intro-content">
     <div class="date">A SPECIAL DAY • 22 NOVEMBER 2025</div>
-    <p class="intro-text" style="margin-bottom:18px;color:#a7f6d2;font-size:18px">আসসালামু আলাইকুম, বুসরা আপি।</p>
-    <h1>Hi <span>Bushra Api</span></h1>
+    <p class="intro-text salam">আসসালামু আলাইকুম,</p>
+    <h1><span>Bushra Api</span></h1>
     <p class="intro-text">Something truly special<br>has been prepared for you. 🤍</p>
     <button class="open-btn" id="openBtn">Click Here ✨</button>
   </div>
@@ -196,7 +223,7 @@ body{background:#071018}
                 <div class="ph">Add Bushra Api's photo<br>as photo.jpg</div>
                 <div class="shine"></div>
               </div>
-              <div class="tag glass">Bushra • Love 🤍</div>
+              <div class="tag glass">Bushra</div>
             </div>
           </div>
           <div class="vlabel">A little voice message from your cousin 🎙️</div>
@@ -316,10 +343,16 @@ function createGiftGlitter(n=40){
 
 const giftBox=$("giftBox"),giftHint=$("giftHint"),reveal=$("birthdayReveal"),stage=$("photoStage"),card=$("photoCard");
 let opened=false,photoOn=false,tx=0,ty=0;
+function riseCongrats(){
+  const r=document.createElement("div");r.className="rise-text";
+  r.innerHTML='Congratulations<span>Bushra Api</span>';
+  $("riseHost").appendChild(r);setTimeout(()=>r.remove(),6500);
+  setTimeout(()=>createGiftBalloons(10),1200);
+}
 function openGift(){
   if(opened)return;opened=true;giftBox.classList.add("open");
   giftHint.textContent="A little surprise, just for you. 🤍";
-  reveal.classList.add("show");createConfetti(35);createGiftBalloons(8);createGiftGlitter(45);
+  reveal.classList.add("show");createConfetti(35);createGiftBalloons(16);createGiftGlitter(45);riseCongrats();
   setTimeout(()=>{
     stage.classList.add("show");photoOn=true;kickPhoto();
     setTimeout(()=>stage.scrollIntoView({behavior:"smooth",block:"center"}),500);
@@ -434,22 +467,29 @@ function onScroll(){
 addEventListener("scroll",()=>{
   if(!ticking){ticking=true;requestAnimationFrame(onScroll)}
 },{passive:true});
-const noteText = "প্রিয় বুসরা আপি, তোমার এই অর্জন সত্যিই আমাদের জন্য গর্বের ও আনন্দের। ❤️\\nHSTU থেকে গ্র্যাজুয়েশন সম্পন্ন করার এই সুন্দর অধ্যায় তোমার পরিশ্রম ও অধ্যবসায়ের প্রতিফলন।\\nজীবনের আগামী প্রতিটি অধ্যায়ে তোমার জ্ঞান, মেধা ও স্বপ্ন আরও উজ্জ্বল হয়ে উঠুক।\\nসামনের উচ্চশিক্ষা ও কর্মজীবনের প্রতিটি পথ সাফল্য, সম্মান ও সুন্দর সম্ভাবনায় ভরে উঠুক।\\nতোমার স্বপ্নগুলো একে একে বাস্তবে রূপ নিক—ছোট ভাইয়ের পক্ষ থেকে অনেক অনেক শুভকামনা ও ভালোবাসা। ❤️";
+const noteText = "প্রিয় বুসরা আপি, তোমার এই অর্জন সত্যিই আমাদের জন্য গর্বের ও আনন্দের। ❤️\n\nHSTU থেকে গ্র্যাজুয়েশন সম্পন্ন করার এই সুন্দর অধ্যায় তোমার পরিশ্রম ও অধ্যবসায়ের প্রতিফলন।\n\nজীবনের আগামী প্রতিটি অধ্যায়ে তোমার জ্ঞান, মেধা ও স্বপ্ন আরও উজ্জ্বল হয়ে উঠুক।\n\nসামনের উচ্চশিক্ষা ও কর্মজীবনের প্রতিটি পথ সাফল্য, সম্মান ও সুন্দর সম্ভাবনায় ভরে উঠুক।\n\nতোমার স্বপ্নগুলো একে একে বাস্তবে রূপ নিক—ছোট ভাইয়ের পক্ষ থেকে অনেক অনেক শুভকামনা ও ভালোবাসা। ❤️";
 const typedEl=$("typedNote"),noteSection=$("noteSection");
-let noteProgress=0,noteDone=false,lastNoteY=scrollY;
+let noteDone=false;
+function reserveNoteHeight(){
+  typedEl.style.minHeight="";typedEl.classList.add("done");
+  typedEl.textContent=noteText;
+  typedEl.style.minHeight=typedEl.offsetHeight+"px";
+  typedEl.classList.remove("done");
+  noteDone=false;typedEl.textContent="";updateTypedNote();
+}
 function updateTypedNote(){
   if(noteDone)return;
-  const rect=noteSection.getBoundingClientRect();
-  const travel=Math.max(240,Math.min(innerHeight*.95,760));
-  const progress=Math.max(0,Math.min(1,(innerHeight-rect.top)/(rect.height+travel)));
-  noteProgress=Math.max(noteProgress,progress);
-  const count=Math.floor(noteText.length*noteProgress);
+  const start=noteSection.offsetTop-innerHeight*.55;
+  const end=document.documentElement.scrollHeight-innerHeight-6;
+  const span=Math.max(120,end-start);
+  const progress=Math.max(0,Math.min(1,(scrollY-start)/span));
+  const count=Math.ceil(noteText.length*Math.min(1,progress*1.04));
   typedEl.textContent=noteText.slice(0,count);
   if(count>=noteText.length){noteDone=true;typedEl.classList.add("done");}
 }
 addEventListener("scroll",updateTypedNote,{passive:true});
-addEventListener("resize",updateTypedNote);
-updateTypedNote();
+addEventListener("resize",()=>{if(!noteDone)reserveNoteHeight()});
+reserveNoteHeight();
 
 setInterval(()=>{if(intro.classList.contains("hide")&&!document.hidden)createConfetti(5)},10000);
 </script>
